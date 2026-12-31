@@ -1,0 +1,33 @@
+:root{--night:#1b1145;--dusk:#4a1d6b;--marigold:#ffb000;--rani:#ff3d8b;--teal:#2ee6c8;--milk:#fff7ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--milk);background:linear-gradient(var(--night),var(--dusk)) fixed;text-align:center;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+.scene{display:none;min-height:100svh;padding:2rem 1rem;flex-direction:column;justify-content:center;align-items:center;gap:1.5rem}
+.scene.on{display:flex;animation:enter .7s ease both}
+@keyframes enter{from{opacity:0;scale:.9}}
+[hidden]{display:none!important}
+.big{font-size:5rem;width:9rem;height:9rem;padding:0;animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes pulse{to{scale:1.1;box-shadow:0 0 60px var(--marigold)}}
+#balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.balloon{width:5.5rem;height:7rem;border:0;border-radius:50% 50% 48% 48%;padding:.3rem;animation:pulse 1.8s ease-in-out infinite alternate}
+.balloon.done{background:none!important;color:var(--milk);font-size:1.4rem;animation:none}
+#letter{max-width:24rem;padding:2rem;background:var(--milk);color:var(--night);border-radius:8px;display:grid;gap:1rem;text-align:left;font-size:1.2rem;animation:enter .8s ease}
+#greet{font-size:clamp(1.2rem,4vw,2rem);overflow-wrap:anywhere}
+h1{font-size:clamp(6rem,32vw,20rem);font-weight:800;line-height:.85;background:linear-gradient(100deg,var(--marigold),var(--rani),var(--teal),var(--marigold));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300%}}
+#timer[hidden]{display:none}
+#timer{display:flex;gap:clamp(.8rem,4vw,2.5rem)}
+#timer b{display:block;font-size:clamp(2rem,8vw,4rem);font-variant-numeric:tabular-nums}
+h2{font-size:2rem;margin-bottom:1rem}
+form{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+input,button{font:inherit;padding:.85rem 1.3rem;border-radius:99px;border:2px solid var(--marigold)}
+input{background:transparent;color:var(--milk);width:min(100%,20rem)}
+input::placeholder{color:#d8c9e8}
+button{background:var(--marigold);color:var(--night);font-weight:800;cursor:pointer;transition:transform .15s}
+button:hover{transform:scale(1.05)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#status{margin-top:1rem;overflow-wrap:anywhere}
+.lantern{position:fixed;bottom:-180px;width:var(--w,130px);min-height:calc(var(--w,130px)*1.25);padding:1rem .5rem;display:grid;place-items:center;border-radius:45% 45% 22% 22%;background:radial-gradient(circle at 50% 85%,#fff3b0,var(--marigold) 45%,var(--rani));color:var(--night);font-weight:800;overflow-wrap:anywhere;box-shadow:0 0 50px var(--marigold);pointer-events:none;animation:rise 12s ease-in forwards}
+@keyframes rise{50%{translate:30px -60vh}to{translate:-20px -130vh}}
+@media(prefers-reduced-motion:reduce){h1,.big,.balloon,.scene.on{animation:none!important}.lantern{animation-duration:30s}}

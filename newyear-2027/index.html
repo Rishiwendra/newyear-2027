@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <section class="scene on">
+    <p id="hello">You have an invitation</p>
+    <button class="big next" aria-label="Open invitation">🏮</button>
+    <p>Tap to open</p>
+  </section>
+  <section class="scene">
+    <p id="greet">Counting down to</p>
+    <h1>2027</h1>
+    <div id="timer">
+      <div><b id="d">00</b><span>days</span></div>
+      <div><b id="h">00</b><span>hours</span></div>
+      <div><b id="m">00</b><span>minutes</span></div>
+      <div><b id="s">00</b><span>seconds</span></div>
+    </div>
+    <button class="next">Continue</button>
+  </section>
+  <section class="scene">
+    <h2>Pop all 4 balloons</h2>
+    <div id="balloons"></div>
+    <button class="next" id="popped" hidden>Continue</button>
+  </section>
+  <section class="scene">
+    <h2>Release a wish</h2>
+    <form id="wishForm">
+      <input id="wish" maxlength="40" placeholder="Your wish for 2027" aria-label="Your wish" required>
+      <button>Release lantern</button>
+    </form>
+    <button class="next">Continue</button>
+  </section>
+  <section class="scene">
+    <h2>A letter for you</h2>
+    <button class="big" id="envelope" aria-label="Open letter">💌</button>
+    <div id="letter" hidden>
+      <p id="dear">Dear friend,</p>
+      <p>May 2027 bring you good health, happy days and brave new beginnings.</p>
+    </div>
+    <button class="next" id="read" hidden>One last thing</button>
+  </section>
+  <section class="scene">
+    <h2>Send this to someone</h2>
+    <form id="shareForm">
+      <input id="to" maxlength="30" placeholder="Their name" aria-label="Their name" required>
+      <input id="name" maxlength="30" placeholder="Your name" aria-label="Your name" required>
+      <button>Copy invite link</button>
+    </form>
+    <p id="status" role="status"></p>
+    <button id="replay">Replay</button>
+  </section>
+</main>
+<div id="lanterns" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
